@@ -77,7 +77,7 @@ int main() {
     char ans;
 
     do {
-        printf("\n1.Read & Add\n2.Differentiate\n3.Exit\nChoice: ");
+        printf("\n1.Read, Add & Differentiate\n2.Differentiate\n3.Exit\nChoice: ");
         scanf("%d", &ch);
 
         switch(ch) {
@@ -87,6 +87,8 @@ int main() {
                 sort(x1, t1);
                 sort(x2, t2);
                 t3 = add(x1, x2, x3, t1, t2);
+                diff(x3, t3);
+                sort(x3, t3);
                 printf("Result: ");
                 display(x3, t3);
                 break;
