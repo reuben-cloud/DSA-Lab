@@ -1,92 +1,76 @@
 #include <stdio.h>
-#include <stdlib.h>
 
 #define MAX 20
 
-int adj[MAX][MAX];
-int n;
+int adj[MAX][MAX], n;
 
-void BFS(int start) {
-    int queue[MAX], front = 0, rear = 0;
+void bfs(int start) {
+    int q[MAX], front = 0, rear = 0;
     int visited[MAX] = {0};
 
     visited[start] = 1;
-    queue[rear++] = start;
+    q[rear] = start;
+    rear = rear + 1;
 
-    printf("\nBFS Traversal: ");
+    printf("BFS: ");
     while (front < rear) {
-        int v = queue[front++];
+        int v = q[front];
+        front = front + 1;
         printf("%d ", v);
 
-        for (int w = 0; w < n; w++) {
+        for (int w = 0; w < n; w = w + 1) {
             if (adj[v][w] == 1 && visited[w] == 0) {
                 visited[w] = 1;
-                queue[rear++] = w;
+                q[rear] = w;
+                rear = rear + 1;
             }
         }
     }
     printf("\n");
 }
 
-void DFS_helper(int v, int visited[]) {
+void dfs(int v, int visited[]) {
     visited[v] = 1;
     printf("%d ", v);
 
-    for (int w = 0; w < n; w++) {
+    for (int w = 0; w < n; w = w + 1) {
         if (adj[v][w] == 1 && visited[w] == 0) {
-            DFS_helper(w, visited);
+            dfs(w, visited);
         }
     }
 }
 
-void DFS(int start) {
+void runDfs(int start) {
     int visited[MAX] = {0};
-    printf("\nDFS Traversal: ");
-    DFS_helper(start, visited);
+    printf("DFS: ");
+    dfs(start, visited);
     printf("\n");
 }
 
 int main() {
-    int choice, start;
+    int ch, start;
 
-    printf("Enter total number of vertices: ");
+    printf("Vertices: ");
     scanf("%d", &n);
-
-    printf("Enter the Adjacency Matrix (%dx%d):\n", n, n);
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
+    printf("Adjacency matrix (%dx%d):\n", n, n);
+    for (int i = 0; i < n; i = i + 1)
+        for (int j = 0; j < n; j = j + 1)
             scanf("%d", &adj[i][j]);
-        }
-    }
 
     while (1) {
-        printf("\n--- MENU --- \n");
-        printf("1. Breadth First Search (BFS)\n");
-        printf("2. Depth First Search (DFS)\n");
-        printf("3. Exit\n");
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
+        printf("\n1.BFS  2.DFS  3.Exit\nChoice: ");
+        scanf("%d", &ch);
+        if (ch == 3) return 0;
 
-        switch (choice) {
-            case 1:
-                printf("Enter starting vertex (0 to %d): ", n - 1);
-                scanf("%d", &start);
-                BFS(start);
-                break;
+        if (ch == 1 || ch == 2) {
+            printf("Start (0-%d): ", n - 1);
+            scanf("%d", &start);
+        }
 
-            case 2:
-                printf("Enter starting vertex (0 to %d): ", n - 1);
-                scanf("%d", &start);
-                DFS(start);
-                break;
-
-            case 3:
-                exit(0);
-
-            default:
-                printf("Invalid choice! Try again.\n");
+        switch (ch) {
+            case 1: bfs(start); break;
+            case 2: runDfs(start); break;
+            default: printf("Invalid choice!\n");
         }
     }
-
-    return 0;
 }
