@@ -8,7 +8,7 @@ struct node {
 };
 
 struct node* createNode(int val) {
-    struct node *n = (struct node*)malloc(sizeof(struct node));
+    struct node *n = malloc(sizeof(*n));
     n->data = val;
     n->left = NULL;
     n->right = NULL;
@@ -45,7 +45,8 @@ void postfix(struct node *root) {
 
 int main() {
     struct node *root = NULL;
-    int n, val;
+    int n, val, ch;
+    char ans;
 
     printf("How many elements? ");
     scanf("%d", &n);
@@ -56,13 +57,30 @@ int main() {
         root = insert(root, val);
     }
 
-    printf("Prefix: ");
-    prefix(root);
-    printf("\n");
+    do {
+        printf("\n1.Prefix\n2.Postfix\n3.Exit\nChoice: ");
+        scanf("%d", &ch);
 
-    printf("Postfix: ");
-    postfix(root);
-    printf("\n");
+        switch (ch) {
+            case 1:
+                printf("Prefix: ");
+                prefix(root);
+                printf("\n");
+                break;
+            case 2:
+                printf("Postfix: ");
+                postfix(root);
+                printf("\n");
+                break;
+            case 3:
+                return 0;
+            default:
+                printf("Invalid Choice!\n");
+        }
+
+        printf("\nContinue (Y/N): ");
+        scanf(" %c", &ans);
+    } while (ans == 'Y' || ans == 'y');
 
     return 0;
 }
